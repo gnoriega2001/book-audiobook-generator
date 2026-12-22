@@ -1,0 +1,33 @@
+# Google Cloud Build CI/CD pipeline: install deps -> tests -> evals -> build -> push (immutable tag)
+substitutions:
+  _REGION: us-central1
+  _SERVICE_NAME: book-audiobook-adk-studio
+  _IMAGE_TAG: $BUILD_ID
+
+steps:
+  - id: unit-tests-and-security-scan
+    name: python:3.12-slim
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        pip install --no-cache-dir -e ".[dev]"
+        python3 -m unittest discover -s tests -v
+        python3 evals/run_evals.py
+
+  - id: build-container
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/app:${_IMAGE_TAG}"
+      - .
+
+  - id: push-container
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/app:${_IMAGE_TAG}"
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/app:${_IMAGE_TAG}"

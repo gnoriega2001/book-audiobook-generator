@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars and populate with your sandbox GCP project values.
+# NEVER commit terraform.tfvars (ignored by .gitignore).
+
+project_id                 = "your-gcp-sandbox-project-id"
+region                     = "us-central1"
+service_name               = "book-audiobook-adk-studio"
+container_image            = "us-central1-docker.pkg.dev/your-gcp-sandbox-project-id/book-audiobook-adk-studio/app:<git-sha>"
+vertex_agent_engine_id     = ""
+alert_notification_email   = ""
+allow_unauthenticated_demo = false
+enable_iap_lb_ingress      = true
+iap_jwt_audience           = "/projects/<project-number>/global/backendServices/<backend-service-id>"
+operator_emails            = ["operator@example.com"]
+authorized_invokers        = ["user:author@example.com"]
+enable_cloud_dlp           = false
+alert_latency_ms_threshold = 15000

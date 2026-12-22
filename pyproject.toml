@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "book-audiobook-adk-studio"
+version = "1.0.0"
+description = "Conversational Multi-Agent Book & Audiobook Studio built with Google ADK, Vertex AI, Firestore, GCS, OpenTelemetry, and Terraform."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = [
+    "google-adk[gcp]>=1.31.0",
+    "google-genai>=1.25.0",
+    "google-auth[requests]>=2.35.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "google-cloud-firestore>=2.19.0",
+    "google-cloud-storage>=2.18.0",
+    "google-cloud-tasks>=2.16.0",
+    "google-cloud-run>=0.10.0",
+    "google-cloud-texttospeech>=2.21.0",
+    "fpdf2>=2.8.0",
+    "google-cloud-dlp>=3.25.0",
+    "google-cloud-logging>=3.11.0",
+    "google-cloud-monitoring>=2.22.0",
+    "opentelemetry-api>=1.28.0",
+    "opentelemetry-sdk>=1.28.0",
+    "opentelemetry-exporter-gcp-trace>=1.8.0",
+    "python-multipart>=0.0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["book_studio_agent*", "backend*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests", "evals"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
